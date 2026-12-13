@@ -35,12 +35,17 @@ class Tree:
         stack=[]
         while(current is not None or stack):
             if(current is not None):
+                # //Visit the node first
                 stack.append(current)
+                # //Remember the current node
                 current = current.left
             else:
+                #Return to Previous Node
                 node=stack.pop()
+                #Procees it
                 print(node.value)
                 sumobj=sumobj+node.value
+                # Explore its right subtree
                 current=node.right
         return sumobj
 

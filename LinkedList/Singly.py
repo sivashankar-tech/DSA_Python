@@ -50,6 +50,44 @@ class LinkedList:
             current=current.next
         print("END")
         print("Size is ",self.size)
+    def deleteFirst(self):
+        value = self.head.value
+        self.head=self.head.next
+        # when there is only one node, tail should also become none when head is none
+        if(self.head is None):
+            self.tail=None
+        return value
+
+    def deleteLast(self):
+        if(self.size<=1):
+            return self.deleteFirst()
+        #Get the secondLast Node
+        self.secondLast:Node= self.get(self.size-2)
+        #Get the value from Tail
+        lastValue=self.tail.value
+        #Point the tail to secondLast
+        self.tail=self.secondLast
+        #Point the tail.next to None
+        self.tail.next=None
+        #Decrease the size by 1
+        self.size=self.size-1
+        return lastValue
+
+
+
+    def get(self,index)->Node:
+        current=self.head
+        #Traverses upto the node at the index
+        for i in range(index):
+            current=current.next
+        return current
+    def findNode(self,value):
+        current:Node = self.head
+        while current is not None:
+            if current.value == value:
+                return current
+            current=current.next
+        return None
 
 if __name__ == '__main__':
     linkedlist=LinkedList()
